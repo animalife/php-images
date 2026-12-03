@@ -1,33 +1,33 @@
 {
   "checksums": [
     {
-      "id": "github_release/github.com/jdx/jactionlint/v2.6.0/jactionlint_2.6.0_darwin_amd64.tar.gz",
-      "checksum": "AA89C49AD5C9530F2308F18333166050F97F14D420F478A8225D043BEF1E2CAB",
+      "id": "github_release/github.com/jdx/jactionlint/v2.7.0/jactionlint_2.7.0_darwin_amd64.tar.gz",
+      "checksum": "A383F17A2D5CC1B26BC5A0E531175704A94AC2B08ABBB5F6D46027F36FA3A244",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/jdx/jactionlint/v2.6.0/jactionlint_2.6.0_darwin_arm64.tar.gz",
-      "checksum": "C3F373C7EAC668AACB390B9C802CF4B5E2AD1A11B0B0C0AEA6B04CA0CFA0C018",
+      "id": "github_release/github.com/jdx/jactionlint/v2.7.0/jactionlint_2.7.0_darwin_arm64.tar.gz",
+      "checksum": "2D5B5CAD53212B5D6EEE235596715C24D25ACBCDBE73E347FE49785395458814",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/jdx/jactionlint/v2.6.0/jactionlint_2.6.0_linux_amd64.tar.gz",
-      "checksum": "D5400967B8F0D3A5AE9A4CEE21F56400A50EB3F05D0CBB4EF17184F17F0760C8",
+      "id": "github_release/github.com/jdx/jactionlint/v2.7.0/jactionlint_2.7.0_linux_amd64.tar.gz",
+      "checksum": "A86405DB17B2DD04C0B431D07DA7C4CC3FF49F13F5B3C0F72D732D72AF4BEE7A",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/jdx/jactionlint/v2.6.0/jactionlint_2.6.0_linux_arm64.tar.gz",
-      "checksum": "C726185A85F26D09AA94EA556509A19827979074B35D65F357F3A4947573E934",
+      "id": "github_release/github.com/jdx/jactionlint/v2.7.0/jactionlint_2.7.0_linux_arm64.tar.gz",
+      "checksum": "A615936CB17F36A9A6472D3A402A0752403B49C5CF18C1820CDBC74012759FA4",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/jdx/jactionlint/v2.6.0/jactionlint_2.6.0_windows_amd64.zip",
-      "checksum": "E939DD8C0EEEB620E70D30AA9AA21C671BE078876660A831A82D07E372F0FA4D",
+      "id": "github_release/github.com/jdx/jactionlint/v2.7.0/jactionlint_2.7.0_windows_amd64.zip",
+      "checksum": "61909E844575BF04F0418DF0D1E1AA2674BFF760597F85FA64ECCBCEE5CFDC86",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/jdx/jactionlint/v2.6.0/jactionlint_2.6.0_windows_arm64.zip",
-      "checksum": "18FC5BD05E94B2FEF1EBF76E7E763D0624F93223CC582A2F159D42C471D97730",
+      "id": "github_release/github.com/jdx/jactionlint/v2.7.0/jactionlint_2.7.0_windows_arm64.zip",
+      "checksum": "916F788CB314DEA7D6CA3BC3B9E762FA08C181F19A19D66A8CE6CE1AE75B2C58",
       "algorithm": "sha256"
     },
     {
@@ -56,8 +56,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "registries/github_content/github.com/aquaproj/aqua-registry/v4.595.0/registry.yaml",
-      "checksum": "CEC75F043B63A78BF8DDCE54AFC48E98892DD439F15EA14D58341287B7495D1A",
+      "id": "registries/github_content/github.com/aquaproj/aqua-registry/v4.596.0/registry.yaml",
+      "checksum": "6BA12426C6B8A03CDF60963E23BD6782DC660B68DDF4CCCC072B3F973D0DC4B3",
       "algorithm": "sha256"
     }
   ]
