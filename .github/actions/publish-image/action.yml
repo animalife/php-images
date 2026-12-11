@@ -74,7 +74,41 @@ runs:
         fi
         echo "digest=${digest}" >> "${GITHUB_OUTPUT}"
 
+    # actions/attest は Rekor への登録の 5xx を、内部では 1・2・4 秒の間隔で 3 回しかリトライしない
+    # （v4.2.2 の dist/index.js の fetchWithRetry と initBundleBuilder の DEFAULT_RETRIES。2026-12-11 に確認）。
+    # それより長く続く Rekor の 5xx に備え、間を空けて action ごと呼び直す。外部の retry action は、公開権限と OIDC を持つジョブで信頼する対象を増やすので使わない。
+    # 本タグは後のステップで付けるので、3 回とも失敗すれば attestation のないまま公開されることはない。
     - name: Attest build provenance
+      id: attest1
+      continue-on-error: true
+      uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+      with:
+        subject-name: ${{ inputs.image }}
+        subject-digest: ${{ steps.index.outputs.digest }}
+        push-to-registry: true
+
+    - name: Wait before retrying the attestation
+      if: ${{ steps.attest1.outcome == 'failure' }}
+      shell: bash
+      run: sleep 60
+
+    - name: Attest build provenance (retry 1)
+      id: attest2
+      if: ${{ steps.attest1.outcome == 'failure' }}
+      continue-on-error: true
+      uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+      with:
+        subject-name: ${{ inputs.image }}
+        subject-digest: ${{ steps.index.outputs.digest }}
+        push-to-registry: true
+
+    - name: Wait before retrying the attestation again
+      if: ${{ steps.attest2.outcome == 'failure' }}
+      shell: bash
+      run: sleep 120
+
+    - name: Attest build provenance (retry 2)
+      if: ${{ steps.attest2.outcome == 'failure' }}
       uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
       with:
         subject-name: ${{ inputs.image }}
