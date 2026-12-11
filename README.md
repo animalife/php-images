@@ -196,6 +196,10 @@ packages: write を持つジョブ（php-build・php-publish・frankenphp-push�
 - environment `version-bump` の secret `VERSION_BUMP_APP_PRIVATE_KEY`: App の秘密鍵
 - 同じ App と environment を、update-aqua-checksum の commit ジョブも使う（Renovate の aqua の PR に、createCommitOnBranch で
   aqua-checksums.json のコミットを積むので Contents: write を使う）
+- update-aqua-checksum の `pull_request_target` を許可する Actions policy。public リポジトリでは `pull_request_target` が
+  既定で止められ、run がジョブを作らずに `startup_failure` で終わる。workflow を `.github/workflows/update-aqua-checksum.yml`
+  に絞り、ルール `restrict_action_events` の `allowed_events` を `pull_request_target` にした policy を作る
+  （REST の `POST /repos/{owner}/{repo}/actions/policies`。作ったものは `https://github.com/{owner}/{repo}/settings/actions/rules/{id}` で見られる）
 - リポジトリの「Allow auto-merge」と、main の ruleset のマージキュー（PR の auto-merge がキューに入るため）
 - App の権限で、auto-merge の有効化とマージキューへの投入ができるか（Contents / Pull requests の write で足りるか、
   `merge_queues` の権限も要るか）は、初回の夜のジョブで確かめる
