@@ -7,7 +7,7 @@
         // .github/aqua.yaml の packages と registry を追う。preset はタグ付け替え対策で SHA pin し、
         // 下の customManager が末尾コメントの版を基に新しいタグの SHA へ更新する。
         // renovate: datasource=github-tags depName=aquaproj/aqua-renovate-config
-        'github>aquaproj/aqua-renovate-config:file#6ce68f09aca25a88624f468d93fd38e2365e35e0(\\.github/(aqua-ci/)?aqua\\.ya?ml)', // 2.15.0
+        'github>aquaproj/aqua-renovate-config:file#45a4dc10e8d78fc1d7d91ab323b2e335c5f4ee6e(\\.github/(aqua-ci/)?aqua\\.ya?ml)', // 2.16.0
     ],
     timezone: 'Asia/Tokyo',
     // ruleset で全ブランチに署名を必須にするので、Renovate のコミットは GitHub に署名させる。
