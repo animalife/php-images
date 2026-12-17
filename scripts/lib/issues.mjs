@@ -8,3 +8,14 @@ export function issueTitle({ phpVersion }) {
 export function nightIssueVersion(title) {
   return NIGHT_RE.exec(title)?.[1] ?? null;
 }
+
+// 成功した run で Issue をどうするか。publish は plan の output（'true' / 'false'、plan が失敗していれば ''）。
+// none: 触れない（夜のジョブの run）、close: 閉じる、comment: 閉じずにコメントする、keep: 何もしない。
+// 公開しない run は公開のジョブを skip しただけで、Issue の原因が公開の経路の失敗かどうか区別できないので閉じない。
+export function successIssueAction({ phpVersion, publish }) {
+  if (phpVersion !== '') return 'none';
+  if (publish === 'true') return 'close';
+  if (publish === 'false') return 'comment';
+  if (publish === '') return 'keep';
+  throw new Error(`PUBLISH が不正: '${publish}'`);
+}

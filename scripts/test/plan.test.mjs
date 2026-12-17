@@ -84,9 +84,10 @@ test('push: 新しく足した版は両方ビルドする', () => {
   assert.deepEqual(versionsOf(plan), { php: ['8.5'], frankenphp: ['8.5'] });
 });
 
-test('push: versions.json 以外（ワークフローやスクリプト）が変わったら全部ビルドする', () => {
+test('push: versions.json 以外（ワークフローやスクリプト）だけが変わったら全部ビルドして検査するが、公開しない', () => {
   const plan = computePlan({ event: 'push', before: base(), after: base(), changedFiles: ['scripts/lib/plan.mjs'] });
   assert.deepEqual(versionsOf(plan), { php: ['8.5', '8.6'], frankenphp: ['8.5', '8.6'] });
+  assert.equal(plan.publish, false);
 });
 
 test('push: ビルドに関わらないファイル（README など）だけの変更では何もビルドしない', () => {
@@ -94,11 +95,20 @@ test('push: ビルドに関わらないファイル（README など）だけの�
   assert.deepEqual(versionsOf(plan), { php: [], frankenphp: [] });
 });
 
-test('push: ビルドの入力（ワークフロー・aqua・テスト定義・スクリプト）が変わったら全部ビルドする', () => {
+test('push: ビルドの入力（ワークフロー・aqua・テスト定義・スクリプト）だけが変わったら全部ビルドして検査し、公開しない', () => {
   for (const f of ['.github/workflows/build.yml', '.github/actions/publish-image/action.yml', '.github/aqua.yaml', '.github/aqua-checksums.json', 'tests/php/container-structure-test.yaml', 'scripts/plan.mjs', 'scripts/lib/tags.mjs', '.node-version']) {
-    const plan = computePlan({ event: 'push', before: base(), after: base(), changedFiles: ['versions.json', f] });
+    const plan = computePlan({ event: 'push', before: base(), after: base(), changedFiles: [f] });
     assert.deepEqual(versionsOf(plan), { php: ['8.5', '8.6'], frankenphp: ['8.5', '8.6'] }, f);
+    assert.equal(plan.publish, false, f);
   }
+});
+
+test('push: pin の変更とビルドの入力の変更が重なったら、pin が変わった版だけをビルドして公開する', () => {
+  const after = base();
+  after.php['8.6'].officialDigest = digest('3');
+  const plan = computePlan({ event: 'push', before: base(), after, changedFiles: ['versions.json', '.github/aqua.yaml'] });
+  assert.deepEqual(versionsOf(plan), { php: ['8.6'], frankenphp: ['8.6'] });
+  assert.equal(plan.publish, true);
 });
 
 test('push: platforms が変わったら全部ビルドする', () => {
@@ -106,6 +116,22 @@ test('push: platforms が変わったら全部ビルドする', () => {
   after.platforms = after.platforms.slice(0, 1);
   const plan = computePlan({ event: 'push', before: base(), after, changedFiles: ['versions.json'] });
   assert.deepEqual(versionsOf(plan), { php: ['8.5', '8.6'], frankenphp: ['8.5', '8.6'] });
+});
+
+test('push: FrankenPHP の親イメージの pin だけが変わり、ビルドの入力も変わったら、frankenphp だけ全版ビルドして公開する', () => {
+  const after = base();
+  after.baseImages.frankenphp['golang:1.27-trixie'] = digest('6');
+  const plan = computePlan({ event: 'push', before: base(), after, changedFiles: ['.github/aqua.yaml'] });
+  assert.deepEqual(versionsOf(plan), { php: [], frankenphp: ['8.5', '8.6'] });
+  assert.equal(plan.publish, true);
+});
+
+test('push: platforms が変わり、ビルドの入力も変わったら、全部ビルドして公開する', () => {
+  const after = base();
+  after.platforms = after.platforms.slice(0, 1);
+  const plan = computePlan({ event: 'push', before: base(), after, changedFiles: ['.github/aqua.yaml'] });
+  assert.deepEqual(versionsOf(plan), { php: ['8.5', '8.6'], frankenphp: ['8.5', '8.6'] });
+  assert.equal(plan.publish, true);
 });
 
 test('push: php の親イメージの pin が変わったら php と frankenphp を全版ビルドする', () => {
@@ -125,6 +151,7 @@ test('push: FrankenPHP の親イメージの pin だけが変わったら franke
 test('push: 変更前の設定が無い（初回 push・履歴が読めない）なら全部ビルドする', () => {
   const plan = computePlan({ event: 'push', before: null, after: base(), changedFiles: null });
   assert.deepEqual(versionsOf(plan), { php: ['8.5', '8.6'], frankenphp: ['8.5', '8.6'] });
+  assert.equal(plan.publish, true);
 });
 
 test('push: 何も変わっていなければ何もビルドしない', () => {
@@ -137,6 +164,7 @@ test('workflow_dispatch（版の指定なし）は全部ビルドする', () => 
   const plan = computePlan({ event: 'workflow_dispatch', after: base(), phpVersion: '' });
   assert.deepEqual(versionsOf(plan), { php: ['8.5', '8.6'], frankenphp: ['8.5', '8.6'] });
   assert.equal(plan.waitFor, '');
+  assert.equal(plan.publish, true);
 });
 
 // 夜のジョブは自分では公開しない。公開を待って versions.json を上げる PR を作り、普段の push の経路に乗せる。

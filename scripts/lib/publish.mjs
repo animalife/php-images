@@ -47,6 +47,20 @@ export function planFrankenphp({ publishes, phpVersions, records }) {
   });
 }
 
+// FrankenPHP を php-base の上に組むか。base は移動タグが無ければ null。組まない版は { use: false, reason } を返す。
+// 公開しない run の移動タグは、pin を動かした commit の run が pinsStale で skip したために pin より古い（新しい版では
+// まだ無い）ことがあり、それを直すのは後で公開する run なので、失敗にせずこの版を外す。
+export function acceptPhpBase({ version, phpVersion, movingTag }, base, { publish }) {
+  const reject = (reason) => {
+    if (publish) throw new Error(reason);
+    return { use: false, reason };
+  };
+  if (base === null) return reject(`php ${version} の移動タグ ${movingTag} が無い`);
+  if (!/^sha256:[0-9a-f]{64}$/.test(base.digest ?? '')) throw new Error(`php ${version} の digest が不正: ${base.digest}`);
+  if (base.phpVersion !== phpVersion) return reject(`php ${version} の php-base の PHP（${base.phpVersion}）が pin（${phpVersion}）と違う`);
+  return { use: true };
+}
+
 export function needsMainCheck({ state, mergeable }) {
   return state === 'CLOSED' || (state === 'OPEN' && mergeable === 'CONFLICTING');
 }

@@ -1,12 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { bumpVersions } from './lib/bump.mjs';
 import { client } from './lib/github.mjs';
-import { issueTitle, nightIssueVersion } from './lib/issues.mjs';
+import { issueTitle, nightIssueVersion, successIssueAction } from './lib/issues.mjs';
 import { env, main } from './lib/gha.mjs';
 
 // main の run の失敗を Issue に残し、直ったら閉じる。push・復旧と夜のジョブ（版ごと）でタイトルを分ける。
 // - 失敗: その run の種類の Issue を作る（開いていればコメント）
-// - push か版を指定しない dispatch の成功: push 側の Issue と、その版が main に入った夜の Issue を閉じる
+// - 公開した push か版を指定しない dispatch の成功: push 側の Issue と、その版が main に入った夜の Issue を閉じる
 main(async () => {
   const repo = env('GITHUB_REPOSITORY');
   const { rest } = client(env('GH_TOKEN'));
@@ -38,13 +38,23 @@ main(async () => {
     else await rest('POST', `/repos/${repo}/issues`, { title, body });
     return;
   }
-  if (phpVersion !== '') return;
+  const action = successIssueAction({ phpVersion, publish: env('PUBLISH', { optional: true }) });
+  if (action === 'none') return;
+  const pushIssue = byTitle(issueTitle({ phpVersion: '' }));
+  if (action === 'keep') {
+    console.log('::warning::この run が公開したか分からない（plan の publish が空）ので、Issue は閉じない');
+    return;
+  }
+  if (action === 'comment') {
+    const body = `検査は成功したが、公開しない run なので閉じない。公開を伴う run（pin が動く push か、版を指定しない workflow_dispatch）の成功で閉じる: ${runUrl}`;
+    if (pushIssue) await rest('POST', `/repos/${repo}/issues/${pushIssue.number}/comments`, { body });
+    return;
+  }
 
   const close = async (issue, reason) => {
     await rest('POST', `/repos/${repo}/issues/${issue.number}/comments`, { body: `${reason}: ${runUrl}` });
     await rest('PATCH', `/repos/${repo}/issues/${issue.number}`, { state: 'closed' });
   };
-  const pushIssue = byTitle(issueTitle({ phpVersion: '' }));
   if (pushIssue) await close(pushIssue, 'main の run が成功したので閉じる');
   const versions = JSON.parse(readFileSync('versions.json', 'utf8'));
   for (const issue of open) {

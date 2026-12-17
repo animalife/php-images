@@ -1,6 +1,6 @@
 # aqua - Declarative CLI Version Manager
 # https://aquaproj.github.io/
-# build.yml が使うツール（ビルドの入力）。CI でしか使わないものは .github/aqua-ci/aqua.yaml に置く。
+# build.yml が使うツール。CI でしか使わないものは .github/aqua-ci/aqua.yaml に置く。
 # 版を変えたら `node scripts/regenerate-aqua-checksums.mjs` で aqua-checksums.json を消して作り直す
 # （require_checksum のため、checksum が無い版は CI で入らない）。
 checksum:

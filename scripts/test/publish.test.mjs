@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { pinsStale, decidePublish, tagsToApply, planFrankenphp, assessPr, needsMainCheck, nextSuspectCount, canRedispatch } from '../lib/publish.mjs';
+import { pinsStale, decidePublish, tagsToApply, planFrankenphp, acceptPhpBase, assessPr, needsMainCheck, nextSuspectCount, canRedispatch } from '../lib/publish.mjs';
 
 const digest = (c) => `sha256:${c.repeat(64)}`;
 const versions = () => ({
@@ -109,6 +109,43 @@ test('planFrankenphp: php が skip になった版は FrankenPHP も外す（失
 
 test('planFrankenphp: この run で php を作るはずだった版に公開の結果が無ければ失敗', () => {
   assert.throws(() => planFrankenphp({ publishes: [pub('8.6')], phpVersions: ['8.6'], records: {} }), /公開の結果/);
+});
+
+test('acceptPhpBase: php-base の PHP が pin と一致すれば、公開するかに関わらずその上に組む', () => {
+  for (const publish of [true, false]) {
+    assert.deepEqual(acceptPhpBase(pub('8.6'), { digest: digest('a'), phpVersion: '8.6.1' }, { publish }), { use: true }, String(publish));
+  }
+});
+
+test('acceptPhpBase: 公開する run では、php-base の PHP が pin と違えば失敗', () => {
+  assert.throws(() => acceptPhpBase(pub('8.6'), { digest: digest('a'), phpVersion: '8.6.0' }, { publish: true }), /8\.6\.0.*8\.6\.1/);
+});
+
+// 公開しない run で移動タグが pin より古くなる経路: 8.6 の pin を上げる commit A、ビルドの入力だけの commit B、8.6 の pin を
+// さらに変える commit C が main に積まれ、A の run が C との pinsStale で skip する。B の run は A との pin の差分が無く公開しない。
+test('acceptPhpBase: 公開しない run では、php-base の PHP が pin と違えばその版を組まない（失敗にしない）', () => {
+  const out = acceptPhpBase(pub('8.6'), { digest: digest('a'), phpVersion: '8.6.0' }, { publish: false });
+  assert.equal(out.use, false);
+  assert.match(out.reason, /8\.6\.0.*8\.6\.1/);
+});
+
+test('acceptPhpBase: 公開する run では、移動タグが無ければ失敗', () => {
+  assert.throws(() => acceptPhpBase(pub('8.7'), null, { publish: true }), /8\.7-cli-trixie.*無い/);
+});
+
+// 移動タグが無い経路: 8.7 を足す commit A、ビルドの入力だけの commit B、8.7 の pin を変える commit C が積まれ、A の run が
+// pinsStale で skip して 8.7 のタグが一度も作られない。B の run は公開しないので、この run の php も使えない。
+test('acceptPhpBase: 公開しない run では、移動タグが無ければその版を組まない（失敗にしない）', () => {
+  const out = acceptPhpBase(pub('8.7'), null, { publish: false });
+  assert.equal(out.use, false);
+  assert.match(out.reason, /8\.7-cli-trixie.*無い/);
+});
+
+test('acceptPhpBase: digest が不正なら、公開するかに関わらず失敗', () => {
+  for (const publish of [true, false]) {
+    assert.throws(() => acceptPhpBase(pub('8.6'), { digest: 'sha256:abc', phpVersion: '8.6.1' }, { publish }), /digest/, String(publish));
+    assert.throws(() => acceptPhpBase(pub('8.6'), { phpVersion: '8.0.0' }, { publish }), /digest/, String(publish));
+  }
 });
 
 const pr = (o) => ({ state: 'OPEN', mergeable: 'MERGEABLE', autoMergeRequest: {}, rollup: 'PENDING', ...o });
