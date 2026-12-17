@@ -9,6 +9,9 @@ on:
   push:
     branches:
       - main
+    # README だけの push は何も検査しない run になる。その成功で失敗 Issue が閉じないよう、run を起こさない。
+    paths-ignore:
+      - README.md
   workflow_dispatch:
     inputs:
       php-version:
@@ -56,6 +59,7 @@ jobs:
       platformCount: ${{ steps.plan.outputs.platformCount }}
       waitFor: ${{ steps.plan.outputs.waitFor }}
       redispatchCount: ${{ steps.plan.outputs.redispatchCount }}
+      publish: ${{ steps.plan.outputs.publish }}
     steps:
       # dispatch した ref の workflow ファイルが実行されるので、ブランチ上で外せば素通りできる
       # （強制力のある境界ではなく誤操作のガード）。skip ではなく失敗にして誤 ref に気付けるようにする。
@@ -512,7 +516,8 @@ jobs:
     name: Publish php ${{ matrix.version }}
     needs: [plan, php-test]
     # どれか 1 つのアーキの検査が落ちたら、その run のタグ付けは全部止める。
-    if: ${{ !cancelled() && needs.php-test.result == 'success' }}
+    # publish が false の run（ビルドの入力だけが変わった push）は検査で止め、タグを付けない。
+    if: ${{ !cancelled() && needs.php-test.result == 'success' && needs.plan.outputs.publish == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     # 誤操作のガード: main に限るデプロイブランチの制限で、ブランチから dispatch した run の公開を止める。
@@ -625,7 +630,10 @@ jobs:
         env:
           FP_PUBLISHES: ${{ needs.plan.outputs.frankenphpPublishes }}
           FP_BUILDS: ${{ needs.plan.outputs.frankenphpBuilds }}
-          PHP_VERSIONS: ${{ needs.plan.outputs.phpVersions }}
+          # 公開しない run は php を公開しないので、この run の php ではなく移動タグの php の上に組む。
+          # publish の判定は php-publish の if と揃える（php-publish が skip されると planFrankenphp は公開記録が無く throw する）。
+          PHP_VERSIONS: ${{ needs.plan.outputs.publish == 'true' && needs.plan.outputs.phpVersions || '[]' }}
+          PUBLISH: ${{ needs.plan.outputs.publish }}
           RECORD_DIR: ${{ runner.temp }}/php-digest
           OUT_DIR: ${{ runner.temp }}/php-base
         run: node scripts/frankenphp-plan.mjs
@@ -908,7 +916,7 @@ jobs:
   frankenphp-publish:
     name: Publish frankenphp ${{ matrix.version }}
     needs: [plan, frankenphp-plan, frankenphp-test]
-    if: ${{ !cancelled() && needs.frankenphp-test.result == 'success' }}
+    if: ${{ !cancelled() && needs.frankenphp-test.result == 'success' && needs.plan.outputs.publish == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     # 誤操作のガード: main に限るデプロイブランチの制限で、ブランチから dispatch した run の公開を止める。
@@ -991,4 +999,5 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           PHP_VERSION_INPUT: ${{ inputs.php-version }}
           RESULTS: ${{ toJSON(needs) }}
+          PUBLISH: ${{ needs.plan.outputs.publish }}
         run: node scripts/failure-issue.mjs

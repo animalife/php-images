@@ -94,6 +94,8 @@ export function computePlan({ event, before = null, after, changedFiles = null, 
   let php = [];
   let frankenphp = [];
   let waitFor = '';
+  // 公開（タグ付け・attestation）まで進めるか。false の run は、ビルドと検査だけして何も公開しない。
+  let publish = true;
 
   if (event === 'workflow_dispatch') {
     if (phpVersion === '') {
@@ -107,8 +109,7 @@ export function computePlan({ event, before = null, after, changedFiles = null, 
       waitFor = phpVersion;
     }
   } else if (event === 'push') {
-    const inputsChanged = changedFiles === null || buildInputsChanged(changedFiles);
-    if (before === null || inputsChanged || !same(before.platforms, after.platforms)) {
+    if (before === null || !same(before.platforms, after.platforms)) {
       php = all;
       frankenphp = all;
     } else {
@@ -116,6 +117,13 @@ export function computePlan({ event, before = null, after, changedFiles = null, 
       const fpBase = same(before.baseImages?.frankenphp, after.baseImages.frankenphp);
       php = phpBase ? all.filter((m) => !same(before.php?.[m], after.php[m])) : all;
       frankenphp = same(before.frankenphp, after.frankenphp) && fpBase ? php : all;
+      // pin が動いていないのにビルドの入力だけが変わった push は、全版を組んで検査するだけにする。
+      // 上流が動いていないのに公開すると、中身が同じでも digest が変わって消費側に無意味な更新が届く。
+      if (php.length === 0 && frankenphp.length === 0 && changedFiles !== null && buildInputsChanged(changedFiles)) {
+        php = all;
+        frankenphp = all;
+        publish = false;
+      }
     }
   } else {
     throw new Error(`想定外のイベント: ${event}`);
@@ -131,5 +139,6 @@ export function computePlan({ event, before = null, after, changedFiles = null, 
     frankenphpBuilds: f.builds,
     frankenphpPublishes: f.publishes,
     waitFor,
+    publish,
   };
 }

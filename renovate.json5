@@ -100,7 +100,7 @@
     ],
     packageRules: [
         {
-            description: 'ビルドの入力（GitHub Actions、BuildKit、Node）の更新は週 1 回、1 つの PR にまとめる。マージのたびに build.yml が全版を作り直して公開し、消費側に digest 更新が届き、直列の run でセキュリティ更新も詰まるため。minor 以下と digest は自動マージ（PR の CI で動かない action は下の publish actions のグループで手動マージ）',
+            description: 'ビルドの入力（GitHub Actions、BuildKit、Node）の更新は週 1 回、1 つの PR にまとめる。マージのたびに build.yml が全版を作り直して検査する（公開はしない）ので、直列の run でセキュリティ更新も詰まるため。minor 以下と digest は自動マージ（PR の CI で動かない action は下の publish actions のグループで手動マージ）',
             matchManagers: [
                 'github-actions',
                 'nodenv',
@@ -144,7 +144,7 @@
             automerge: true,
         },
         {
-            description: 'PR の CI では実行されず、公開権限や App の鍵を持つ main の run で初めて動く action は、build inputs のグループから分けて手動マージにする',
+            description: 'PR の CI では実行されず、公開権限や App の鍵を持つ main の run で初めて動く action は、build inputs のグループから分けて手動マージにする。マージした push の run は pin が動かない限り公開ジョブを動かさないので、マージ後に版を指定しない workflow_dispatch（README の「全部ビルドし直す」）で公開の経路を確かめる',
             matchManagers: [
                 'github-actions',
             ],
