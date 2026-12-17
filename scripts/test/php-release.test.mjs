@@ -29,10 +29,18 @@ test('source が配列でなければ例外にする（形式の変化を未公�
 });
 
 test('問い合わせ URL は版を指定した JSON', () => {
-  assert.equal(releaseUrl('8.6.1'), 'https://www.php.net/releases/index.php?json&version=8.6.1');
+  const url = new URL(releaseUrl('8.6.1'));
+  assert.equal(url.origin + url.pathname, 'https://www.php.net/releases/index.php');
+  assert.ok(url.searchParams.has('json'));
+  assert.equal(url.searchParams.get('version'), '8.6.1');
   assert.throws(() => releaseUrl('8.6'), /版/);
   assert.throws(() => releaseUrl('8.6.1&x=1'), /版/);
   assert.throws(() => releaseUrl('8.6.01'), /版/);
   assert.throws(() => releaseUrl('08.6.1'), /版/);
-  assert.equal(releaseUrl('8.6.10'), 'https://www.php.net/releases/index.php?json&version=8.6.10');
+  assert.equal(new URL(releaseUrl('8.6.10')).searchParams.get('version'), '8.6.10');
+});
+
+// 2026-12-17 の夜、8.6.1 の公開後も CDN が公開前の {"error":"Unknown version"} を返し続け、待機が終わらなかった。
+test('問い合わせ URL は呼ぶたびに変わる（CDN に残った公開前の応答を引かない）', () => {
+  assert.notEqual(releaseUrl('8.6.1'), releaseUrl('8.6.1'));
 });

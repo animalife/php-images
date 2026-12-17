@@ -30,6 +30,23 @@ test('公開されたらリリース情報を返す', async () => {
   assert.deepEqual(await run, { status: 'found', release: released });
 });
 
+// URL をループの外で 1 度だけ作ると、最初に引いた未公開の応答を CDN から引き続ける。
+test('確認のたびに別の URL を引く', async () => {
+  const urls = [];
+  let clock = 0;
+  await waitForRelease({
+    version: '8.6.1',
+    interval: 300,
+    deadline: 600,
+    now: () => clock,
+    sleep: async (s) => { clock += s; },
+    fetchJson: async (url) => { urls.push(url); return unknown; },
+    log: () => {},
+  });
+  assert.equal(urls.length, 3);
+  assert.equal(new Set(urls).size, 3);
+});
+
 test('期限までに公開されなければ timeout を返す（失敗ではない）', async () => {
   const { run } = harness([unknown, unknown, unknown, unknown, unknown]);
   assert.deepEqual(await run, { status: 'timeout' });
