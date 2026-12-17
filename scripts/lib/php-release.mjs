@@ -1,3 +1,5 @@
+import { randomUUID } from 'node:crypto';
+
 const STABLE_RE = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 
 export function assertStableVersion(version) {
@@ -6,7 +8,10 @@ export function assertStableVersion(version) {
 
 export function releaseUrl(version) {
   assertStableVersion(version);
-  return `https://www.php.net/releases/index.php?json&version=${version}`;
+  // php.net の CDN は「Unknown version」の応答も max-age=2592000 でキャッシュし、公開後も返し続ける。リクエストの
+  // Cache-Control: no-cache は無視され、クエリを変えたときだけオリジンに届く（2026-12-17、curl -sD - で
+  // cdn-cache が HIT / MISS のどちらになるかを見て確認）。
+  return `https://www.php.net/releases/index.php?json&version=${version}&nocache=${randomUUID()}`;
 }
 
 export function parseRelease(json, version) {
