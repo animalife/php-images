@@ -26,8 +26,8 @@
   "php": {
     "8.5": {
       "os": "trixie",
-      "officialTag": "8.5.13-zts-trixie",
-      "officialDigest": "sha256:67cc0f9b705a1c9f2352162be2d0cf6e5c05028f12fd62e89d1b069429426055"
+      "officialTag": "8.5.14-zts-trixie",
+      "officialDigest": null
     },
     "8.6": {
       "os": "trixie",
