@@ -5,8 +5,17 @@ import { bumpVersions, formatVersions, bumpBranch, bumpAction, settleBumpAction,
 
 const repoVersions = () => JSON.parse(readFileSync(new URL('../../versions.json', import.meta.url), 'utf8'));
 
+// 事件: 上げる前の版に実物の versions.json をそのまま使っていたので、8.6.1 に上げる PR 自身の CI で「もう 8.6.1」になり
+// 必ず落ちた（2026-12-17）。実物の版と digest の有無に左右されないよう、上げる前の状態をここで決める。
+const pinnedTo860 = () => {
+  const v = repoVersions();
+  v.php['8.6'].officialTag = '8.6.0-cli-trixie';
+  v.php['8.6'].officialDigest = `sha256:${'a'.repeat(64)}`;
+  return v;
+};
+
 test('パッチ版を上げ、digest は null にする（公式イメージがまだ無い）', () => {
-  const next = bumpVersions(repoVersions(), '8.6.1');
+  const next = bumpVersions(pinnedTo860(), '8.6.1');
   assert.equal(next.php['8.6'].officialTag, '8.6.1-cli-trixie');
   assert.equal(next.php['8.6'].officialDigest, null);
 });
@@ -28,8 +37,9 @@ test('versions.json に無い minor・不正な版は例外', () => {
 test('versions.json はリポジトリのファイルと同じ書式で書く（版だけの差分になる）', () => {
   const original = readFileSync(new URL('../../versions.json', import.meta.url), 'utf8');
   assert.equal(formatVersions(JSON.parse(original)), original);
-  const changed = formatVersions(bumpVersions(JSON.parse(original), '8.6.9')).split('\n')
-    .filter((line, i) => line !== original.split('\n')[i]);
+  const before = formatVersions(pinnedTo860()).split('\n');
+  const changed = formatVersions(bumpVersions(pinnedTo860(), '8.6.1')).split('\n')
+    .filter((line, i) => line !== before[i]);
   assert.equal(changed.length, 2);
 });
 
