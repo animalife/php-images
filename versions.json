@@ -32,7 +32,7 @@
     "8.6": {
       "os": "trixie",
       "officialTag": "8.6.1-cli-trixie",
-      "officialDigest": "sha256:f147b01a2bd734fd4e08e17dc2d94af736910522e9e6f7a7e36b404bbfc8859a"
+      "officialDigest": "sha256:c9512a9e30db401fdd23ee8d00c13be19f76997bf995138cc97028748d9e5c21"
     }
   }
 }
