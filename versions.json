@@ -20,19 +20,19 @@
     },
     "frankenphp": {
       "docker/dockerfile:1": "sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183",
-      "golang:1.27-trixie": "sha256:0927a69e8e51ee2a7c8a9eebd81faf0dc9b363f3192a7e84f8c9b41635565f3c"
+      "golang:1.27-trixie": "sha256:261318a21dda88645cf53c3b637541e430b830b17fe6254b4efad80d352934d2"
     }
   },
   "php": {
     "8.5": {
       "os": "trixie",
       "officialTag": "8.5.14-zts-trixie",
-      "officialDigest": "sha256:82d2203d83e3eb29c7d0b6681d0705439129cc0bd596953e1fb6f86eb6e453e3"
+      "officialDigest": "sha256:6bb34ea1ef1d8442eb90b1760e5c7c9176981026a4d23f8597846c38263ff085"
     },
     "8.6": {
       "os": "trixie",
       "officialTag": "8.6.1-cli-trixie",
-      "officialDigest": "sha256:d852a6f79ef73637b5bea77c350589efa7c27d49c695fdd6205887659d283ccd"
+      "officialDigest": "sha256:e07e7ea88a64660705bd6e63c6d2386d56fa8bc969e3d3be1eb2702e287c7903"
     }
   }
 }
