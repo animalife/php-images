@@ -16,7 +16,7 @@
   },
   "baseImages": {
     "php": {
-      "debian:trixie-slim": "sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0"
+      "debian:trixie-slim": "sha256:353279db7fe205451ab3aaf24621c31ce51c344b72fc8a1e9e8003dc03833747"
     },
     "frankenphp": {
       "docker/dockerfile:1": "sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183",
@@ -27,12 +27,12 @@
     "8.5": {
       "os": "trixie",
       "officialTag": "8.5.14-zts-trixie",
-      "officialDigest": "sha256:84b4f663b01778bee5dab2e248b7dc6f76a1ba5dfa1d9fe2bf56d7f2f6573fbf"
+      "officialDigest": "sha256:82d2203d83e3eb29c7d0b6681d0705439129cc0bd596953e1fb6f86eb6e453e3"
     },
     "8.6": {
       "os": "trixie",
       "officialTag": "8.6.1-cli-trixie",
-      "officialDigest": "sha256:c9512a9e30db401fdd23ee8d00c13be19f76997bf995138cc97028748d9e5c21"
+      "officialDigest": "sha256:d852a6f79ef73637b5bea77c350589efa7c27d49c695fdd6205887659d283ccd"
     }
   }
 }
