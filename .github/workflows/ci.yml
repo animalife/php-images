@@ -33,7 +33,7 @@ jobs:
 
       - uses: aquaproj/aqua-installer@966f80266c2191b1b85ff936343ebb7b6d5b9ac1 # v4.2.1
         with:
-          aqua_version: v2.66.1
+          aqua_version: v2.66.2
 
       # upstream の actionlint は使わない。build.yml の concurrency.queue と `uses: $/...` を解釈できずに落ちる
       # （2026-11-21、actionlint 1.7.12 で build.yml を検査して再現）。
@@ -64,7 +64,7 @@ jobs:
 
       - uses: aquaproj/aqua-installer@966f80266c2191b1b85ff936343ebb7b6d5b9ac1 # v4.2.1
         with:
-          aqua_version: v2.66.1
+          aqua_version: v2.66.2
           # パッケージは使わない（update-checksum だけ）。
           enable_aqua_install: false
 
