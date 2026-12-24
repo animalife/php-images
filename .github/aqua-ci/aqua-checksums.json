@@ -1,33 +1,33 @@
 {
   "checksums": [
     {
-      "id": "github_release/github.com/jdx/arbitre/v2.7.2/jactionlint_2.7.2_darwin_amd64.tar.gz",
-      "checksum": "2E9052986882CDB738C82835AD55AE1F960099EFC8C455D8BB659E6A53565742",
+      "id": "github_release/github.com/jdx/arbitre/v3.0.0/arbitre_3.0.0_darwin_amd64.tar.gz",
+      "checksum": "DA470B4CEA091CF1D85599A2FBB8449C1072D8FA296F5FEAD57A79618B248BF2",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/jdx/arbitre/v2.7.2/jactionlint_2.7.2_darwin_arm64.tar.gz",
-      "checksum": "F7BC3DE68558806D455A986B453A5C8A00181320199AFF81E1888B2BADDB6F08",
+      "id": "github_release/github.com/jdx/arbitre/v3.0.0/arbitre_3.0.0_darwin_arm64.tar.gz",
+      "checksum": "85994F7C5D89817C2C06E95D809DEF4EF98CA921C59270331FF27552E21608F6",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/jdx/arbitre/v2.7.2/jactionlint_2.7.2_linux_amd64.tar.gz",
-      "checksum": "6B5A37621126F35FF232F1F05FE1967E737E54365F1E76DD57A6016DF1DD55FA",
+      "id": "github_release/github.com/jdx/arbitre/v3.0.0/arbitre_3.0.0_linux_amd64.tar.gz",
+      "checksum": "044B6C032CA208EB68F1A0D2F811CCF212D9CC1B7579EA1B850DB130BF358A6D",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/jdx/arbitre/v2.7.2/jactionlint_2.7.2_linux_arm64.tar.gz",
-      "checksum": "F12A21E1CEE09C399EB74BE4F949C046EFE8A4662AF872E2EF95E432611EAF0F",
+      "id": "github_release/github.com/jdx/arbitre/v3.0.0/arbitre_3.0.0_linux_arm64.tar.gz",
+      "checksum": "3102AB2308012EA3C82E2ED8B7C6209BE533CAE444A3F49B730E9649BA96BCAC",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/jdx/arbitre/v2.7.2/jactionlint_2.7.2_windows_amd64.zip",
-      "checksum": "157653FD89B3E00DD147BFE5BD668D9F9ADF77106A71B66DF41CDDCBB10A13EC",
+      "id": "github_release/github.com/jdx/arbitre/v3.0.0/arbitre_3.0.0_windows_amd64.zip",
+      "checksum": "A30A5A5D66CDD686D14D1E70D18F64F011454224592F0B8E5C54EA99D66C4380",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/jdx/arbitre/v2.7.2/jactionlint_2.7.2_windows_arm64.zip",
-      "checksum": "99266E3C7B459F31DA2F64A6D235CD049E70CE9BF3CFB438560EC18CFF3BB046",
+      "id": "github_release/github.com/jdx/arbitre/v3.0.0/arbitre_3.0.0_windows_arm64.zip",
+      "checksum": "4FB4723A59AA3E25D60AD08E4E1E61A6A09D1CD641B2DA0E34F8C203BDFDFBDB",
       "algorithm": "sha256"
     },
     {
