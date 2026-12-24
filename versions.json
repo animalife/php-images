@@ -11,8 +11,8 @@
   ],
   "frankenphp": {
     "repository": "php/frankenphp",
-    "version": "v1.14.2",
-    "commit": "8a98937b7884166142b1afa02639fc14145cc34e"
+    "version": "v1.14.3",
+    "commit": "bb45d1618a50efb977b65ba0a44ea16f79d50885"
   },
   "baseImages": {
     "php": {
