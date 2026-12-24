@@ -240,9 +240,9 @@ org の設定で、Actions（GITHUB_TOKEN）から GHCR に新しいパッケー
 
 ```sh
 npm test                                        # scripts/ の単体テスト（Node 24）
-AQUA_CONFIG=.github/aqua-ci/aqua.yaml aqua i     # jactionlint / zizmor（CI でだけ使う）
+AQUA_CONFIG=.github/aqua-ci/aqua.yaml aqua i     # arbitre / zizmor（CI でだけ使う）
 AQUA_CONFIG=.github/aqua.yaml aqua i            # container-structure-test（build.yml が使う）
-AQUA_CONFIG=.github/aqua-ci/aqua.yaml aqua exec -- jactionlint --profile correctness
+AQUA_CONFIG=.github/aqua-ci/aqua.yaml aqua exec -- arbitre --profile correctness
 AQUA_CONFIG=.github/aqua-ci/aqua.yaml aqua exec -- zizmor --persona pedantic .
 ```
 
