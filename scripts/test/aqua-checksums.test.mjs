@@ -281,7 +281,8 @@ test('commitChecksums: artifact が不正なら API を呼ばずに例外にす�
   }
 });
 
-test('regenerateChecksums: 両方の checksum を消してから、設定ごとに update-checksum --prune を実行する', () => {
+// 捕まえる変異: update-checksum の後の install --only-link が抜け、registry に無いパッケージの checksum が欠けたまま成功する。
+test('regenerateChecksums: 両方の checksum を消してから、設定ごとに作り直して全パッケージが解決できるか確かめる', () => {
   withTmp((dir) => {
     mkdirSync(join(dir, '.github', 'aqua-ci'), { recursive: true });
     for (const { repoPath } of CHECKSUM_FILES) writeFileSync(join(dir, repoPath), 'stale');
@@ -294,8 +295,22 @@ test('regenerateChecksums: 両方の checksum を消してから、設定ごと�
     });
     assert.deepEqual(calls, [
       { cmd: 'aqua', args: ['update-checksum', '--prune'], config: '.github/aqua.yaml', cwd: dir, existing: 0 },
+      { cmd: 'aqua', args: ['install', '--only-link'], config: '.github/aqua.yaml', cwd: dir, existing: 0 },
       { cmd: 'aqua', args: ['update-checksum', '--prune'], config: '.github/aqua-ci/aqua.yaml', cwd: dir, existing: 0 },
+      { cmd: 'aqua', args: ['install', '--only-link'], config: '.github/aqua-ci/aqua.yaml', cwd: dir, existing: 0 },
     ]);
+  });
+});
+
+// 捕まえる変異: install --only-link の失敗を握りつぶし、checksum が欠けたまま続ける。
+test('regenerateChecksums: 解決できないパッケージがあれば例外にする', () => {
+  withTmp((dir) => {
+    for (const { config } of CHECKSUM_FILES) {
+      const exec = (cmd, args, opts) => {
+        if (args[0] === 'install' && opts.env.AQUA_CONFIG === config) throw new Error(`install failed: ${config}`);
+      };
+      assert.throws(() => regenerateChecksums({ cwd: dir, exec }), { message: `install failed: ${config}` });
+    }
   });
 });
 
