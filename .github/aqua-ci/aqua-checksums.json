@@ -1,32 +1,32 @@
 {
   "checksums": [
     {
-      "id": "github_release/github.com/jdx/jactionlint/v2.7.2/jactionlint_2.7.2_darwin_amd64.tar.gz",
+      "id": "github_release/github.com/jdx/arbitre/v2.7.2/jactionlint_2.7.2_darwin_amd64.tar.gz",
       "checksum": "2E9052986882CDB738C82835AD55AE1F960099EFC8C455D8BB659E6A53565742",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/jdx/jactionlint/v2.7.2/jactionlint_2.7.2_darwin_arm64.tar.gz",
+      "id": "github_release/github.com/jdx/arbitre/v2.7.2/jactionlint_2.7.2_darwin_arm64.tar.gz",
       "checksum": "F7BC3DE68558806D455A986B453A5C8A00181320199AFF81E1888B2BADDB6F08",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/jdx/jactionlint/v2.7.2/jactionlint_2.7.2_linux_amd64.tar.gz",
+      "id": "github_release/github.com/jdx/arbitre/v2.7.2/jactionlint_2.7.2_linux_amd64.tar.gz",
       "checksum": "6B5A37621126F35FF232F1F05FE1967E737E54365F1E76DD57A6016DF1DD55FA",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/jdx/jactionlint/v2.7.2/jactionlint_2.7.2_linux_arm64.tar.gz",
+      "id": "github_release/github.com/jdx/arbitre/v2.7.2/jactionlint_2.7.2_linux_arm64.tar.gz",
       "checksum": "F12A21E1CEE09C399EB74BE4F949C046EFE8A4662AF872E2EF95E432611EAF0F",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/jdx/jactionlint/v2.7.2/jactionlint_2.7.2_windows_amd64.zip",
+      "id": "github_release/github.com/jdx/arbitre/v2.7.2/jactionlint_2.7.2_windows_amd64.zip",
       "checksum": "157653FD89B3E00DD147BFE5BD668D9F9ADF77106A71B66DF41CDDCBB10A13EC",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/jdx/jactionlint/v2.7.2/jactionlint_2.7.2_windows_arm64.zip",
+      "id": "github_release/github.com/jdx/arbitre/v2.7.2/jactionlint_2.7.2_windows_arm64.zip",
       "checksum": "99266E3C7B459F31DA2F64A6D235CD049E70CE9BF3CFB438560EC18CFF3BB046",
       "algorithm": "sha256"
     },
@@ -56,8 +56,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "registries/github_content/github.com/aquaproj/aqua-registry/v4.608.0/registry.yaml",
-      "checksum": "B4DB7C721281F78043193FBE0200E832D93C4B56F63798A6BC1EFAE211ED8763",
+      "id": "registries/github_content/github.com/aquaproj/aqua-registry/v4.609.0/registry.yaml",
+      "checksum": "BCFE2CA3FDD5691AAE04A07F3FE2BE84A55A34332775BE7BFD45F6294975CBB2",
       "algorithm": "sha256"
     }
   ]
