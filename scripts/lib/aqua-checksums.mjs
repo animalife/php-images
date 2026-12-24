@@ -11,10 +11,16 @@ export const CHECKSUM_FILES = [
 // update-checksum は既存のエントリの値を取り直さないので、ファイルを消してから全エントリを作り直す
 // （2026-11-26、aqua v2.66.1。既存の checksum を 1 文字変えて update-checksum --prune しても元に戻らない）。
 // -a はグローバル設定のパッケージまで書き込むので付けない。
+//
+// update-checksum は registry に無いパッケージを ERR のログだけで飛ばし、checksum が欠けたまま 0 で終わる。
+// 解決できないパッケージがあれば 0 以外で終わる install --only-link（設定のパッケージ本体は取らない）で確かめる
+// （2026-12-24、aqua v2.66.2。registry v4.608.0 に無い jdx/arbitre を packages に書いて両方を実行すると再現する）。
 export function regenerateChecksums({ cwd, exec = execFileSync }) {
   for (const { repoPath } of CHECKSUM_FILES) rmSync(join(cwd, repoPath), { force: true });
   for (const { config } of CHECKSUM_FILES) {
-    exec('aqua', ['update-checksum', '--prune'], { cwd, env: { ...process.env, AQUA_CONFIG: config }, stdio: 'inherit' });
+    const options = { cwd, env: { ...process.env, AQUA_CONFIG: config }, stdio: 'inherit' };
+    exec('aqua', ['update-checksum', '--prune'], options);
+    exec('aqua', ['install', '--only-link'], options);
   }
 }
 

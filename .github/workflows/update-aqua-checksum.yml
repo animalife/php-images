@@ -26,6 +26,7 @@ concurrency:
 
 jobs:
   # aqua update-checksum は head の aqua.yaml が決める registry をもとに、cosign などの検証ツールを起動しうる。
+  # aqua install --only-link も、head の設定が決める名前のリンクを PATH 上の aqua の bin に作る。
   # 同じ runner の上では step の順は境界にならないので、鍵を持つ job とは runner を分ける。
   generate:
     name: Generate aqua checksums
@@ -65,7 +66,7 @@ jobs:
       - uses: aquaproj/aqua-installer@966f80266c2191b1b85ff936343ebb7b6d5b9ac1 # v4.2.1
         with:
           aqua_version: v2.66.2
-          # パッケージは使わない（update-checksum だけ）。
+          # 設定のパッケージ本体は取らない（スクリプトが update-checksum と install --only-link だけを使う）。
           enable_aqua_install: false
 
       - name: Regenerate checksums
