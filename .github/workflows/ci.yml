@@ -37,8 +37,8 @@ jobs:
 
       # upstream の actionlint は使わない。build.yml の concurrency.queue と `uses: $/...` を解釈できずに落ちる
       # （2026-11-21、actionlint 1.7.12 で build.yml を検査して再現）。
-      - name: jactionlint
-        run: jactionlint --profile correctness --format github
+      - name: arbitre
+        run: arbitre --profile correctness --format github
 
       # online audit（impostor-commit など）が GitHub API を引く。
       - name: zizmor
