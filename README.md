@@ -204,7 +204,7 @@ packages: write を持つジョブ（php-build・php-publish・frankenphp-push�
 - repository variable `VERSION_BUMP_APP_CLIENT_ID`: App の Client ID（空ならトークンを作る前に止まる）
 - App の workload federation のポリシー 2 つ（App の設定の Credentials → Workload federation）。App のトークンは秘密鍵ではなく
   GitHub Actions の OIDC で取るので、App は org が所有する private なものにする。どちらも repository は php-images、
-  branch は main、environment は `version-bump` にする。workflow のファイル名や environment の名前を変えるときは、ポリシーも変える
+  branch は main にする。workflow のファイル名を変えるときは、ポリシーも変える
   - workflow `build.yml`、event `workflow_dispatch`（bump ジョブ）
   - workflow `update-aqua-checksum.yml`、event `pull_request_target`（commit ジョブ）
 - 同じ App と environment を、update-aqua-checksum の commit ジョブも使う（Renovate の aqua の PR に、createCommitOnBranch で
