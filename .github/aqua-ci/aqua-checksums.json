@@ -1,33 +1,33 @@
 {
   "checksums": [
     {
-      "id": "github_release/github.com/jdx/arbitre/v3.1.0/arbitre_3.1.0_darwin_amd64.tar.gz",
-      "checksum": "577A2C74BE1DB0B5051E024729A4C13ED2502EEB9CD6C3E703C5F6D57BA8CFCC",
+      "id": "github_release/github.com/jdx/arbitre/v3.2.0/arbitre_3.2.0_darwin_amd64.tar.gz",
+      "checksum": "7ECC7A5DDD94AB933D98D04C0F44CBC09497742201720644562634E39223B437",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/jdx/arbitre/v3.1.0/arbitre_3.1.0_darwin_arm64.tar.gz",
-      "checksum": "930459D98E3006C5D1DB3758971975F080D2E49600415A48C856D95F023F52E4",
+      "id": "github_release/github.com/jdx/arbitre/v3.2.0/arbitre_3.2.0_darwin_arm64.tar.gz",
+      "checksum": "0350A73AB4EE32768699DCDF3D0D89C098061762304CC693D5AE707A78A295D8",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/jdx/arbitre/v3.1.0/arbitre_3.1.0_linux_amd64.tar.gz",
-      "checksum": "158FC62366DA34CF3461E2B606CA64026C62BBC1C85B2E4B97D31A64ED9A13E9",
+      "id": "github_release/github.com/jdx/arbitre/v3.2.0/arbitre_3.2.0_linux_amd64.tar.gz",
+      "checksum": "6773F6AA86EC80D1A613F2B5E27E93BA54100581E36499BDFFA4DF9325D055F3",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/jdx/arbitre/v3.1.0/arbitre_3.1.0_linux_arm64.tar.gz",
-      "checksum": "E0ADAA491C40591E6220C27C305124BCF9DDE8D0C8DFD9264965A92E7B893156",
+      "id": "github_release/github.com/jdx/arbitre/v3.2.0/arbitre_3.2.0_linux_arm64.tar.gz",
+      "checksum": "3E2674A588BCEC47047B0A722B144E0712B04F93F629AD6EE4B0234356C37894",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/jdx/arbitre/v3.1.0/arbitre_3.1.0_windows_amd64.zip",
-      "checksum": "90D7462C40342AFF12C4205A388A400AA91EBEDA896801B99ADE879DBBD8F2FA",
+      "id": "github_release/github.com/jdx/arbitre/v3.2.0/arbitre_3.2.0_windows_amd64.zip",
+      "checksum": "1AF8BAD7262085D246185C14E350D49A0E4763281E0A087B59935DBAC91A8653",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/jdx/arbitre/v3.1.0/arbitre_3.1.0_windows_arm64.zip",
-      "checksum": "EEC5B0BCC878D3F82A1937A42DDCCACBB0FD415855C31CD33B283B347F96C90F",
+      "id": "github_release/github.com/jdx/arbitre/v3.2.0/arbitre_3.2.0_windows_arm64.zip",
+      "checksum": "42CA7293FAEC5AC2D7A100B327BCBD9104BE7ADAC8CD2683F8F75462F6D0BED9",
       "algorithm": "sha256"
     },
     {
