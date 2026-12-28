@@ -202,7 +202,11 @@ packages: write を持つジョブ（php-build・php-publish・frankenphp-push�
   bump は App のトークンで PR の state・mergeable・autoMergeRequest・isInMergeQueue だけを読む（Checks / Commit statuses の
   権限が要る statusCheckRollup は、GITHUB_TOKEN で見届ける watch-bump だけが読む）
 - repository variable `VERSION_BUMP_APP_CLIENT_ID`: App の Client ID（空ならトークンを作る前に止まる）
-- environment `version-bump` の secret `VERSION_BUMP_APP_PRIVATE_KEY`: App の秘密鍵
+- App の workload federation のポリシー 2 つ（App の設定の Credentials → Workload federation）。App のトークンは秘密鍵ではなく
+  GitHub Actions の OIDC で取るので、App は org が所有する private なものにする。どちらも repository は php-images、
+  branch は main、environment は `version-bump` にする。workflow のファイル名や environment の名前を変えるときは、ポリシーも変える
+  - workflow `build.yml`、event `workflow_dispatch`（bump ジョブ）
+  - workflow `update-aqua-checksum.yml`、event `pull_request_target`（commit ジョブ）
 - 同じ App と environment を、update-aqua-checksum の commit ジョブも使う（Renovate の aqua の PR に、createCommitOnBranch で
   aqua-checksums.json のコミットを積むので Contents: write を使う）
 - update-aqua-checksum の `pull_request_target` を許可する Actions policy。public リポジトリでは `pull_request_target` が
@@ -249,7 +253,7 @@ AQUA_CONFIG=.github/aqua-ci/aqua.yaml aqua exec -- zizmor --persona pedantic .
 - アクションは完全な commit SHA で pin する。`.github/workflows/actions.lock` は `gh actions-lock --no-narrow` で作り直す。
   SHA の固定は、Actions の設定 `sha_pinning_required` と CI の actions.lock の verify で守られる
 - Renovate は、PR の CI で実行されない action（login・upload/download-artifact・attest・create-github-app-token）を手動マージにしている
-  （公開権限や App の鍵を持つ main の run で初めて動くため）
+  （公開権限を持つか App のトークンを取れる main の run で初めて動くため）
 - aqua のツールの版を変えたら、`node scripts/regenerate-aqua-checksums.mjs` で両方の aqua-checksums.json を消して作り直す
   （`aqua update-checksum` は既存のエントリの値を取り直さないため）。
   Renovate の PR では `.github/workflows/update-aqua-checksum.yml` が作り直して、version-bump の App で同じ PR に積む。
