@@ -144,9 +144,8 @@ jobs:
     needs: [plan, wait]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    # デプロイブランチを main に限る。App の workload federation のポリシーは environment を条件にできず（2026-12-28、
-    # ポリシーのフォームで claim に environment を足すと予約名として拒まれる）、この workflow の dispatch の run で
-    # id-token: write を持つ job はどれも App のトークンを取れる。上流のコードを実行する job に id-token: write を付けない。
+    # デプロイブランチを main に限る。App の workload federation のポリシーもこの environment の node ID を条件にし、
+    # id-token: write を持つほかの job（公開ジョブ）が App のトークンを取れないようにしている。
     environment: version-bump
     permissions:
       contents: read # checkout に必要
