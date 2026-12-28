@@ -144,7 +144,7 @@
             automerge: true,
         },
         {
-            description: 'PR の CI では実行されず、公開権限や App の鍵を持つ main の run で初めて動く action は、build inputs のグループから分けて手動マージにする。マージした push の run は pin が動かない限り公開ジョブを動かさないので、マージ後に版を指定しない workflow_dispatch（README の「全部ビルドし直す」）で公開の経路を確かめる',
+            description: 'PR の CI では実行されず、公開権限を持つか App のトークンを取れる main の run で初めて動く action は、build inputs のグループから分けて手動マージにする。マージした push の run は pin が動かない限り公開ジョブを動かさないので、マージ後に版を指定しない workflow_dispatch（README の「全部ビルドし直す」）で公開の経路を確かめる',
             matchManagers: [
                 'github-actions',
             ],

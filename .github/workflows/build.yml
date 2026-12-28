@@ -144,10 +144,12 @@ jobs:
     needs: [plan, wait]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    # 秘密鍵は environment の secret に置き、デプロイブランチを main に限る。
+    # デプロイブランチを main に限る。App の workload federation のポリシーもこの environment の node ID を条件にし、
+    # id-token: write を持つほかの job（公開ジョブ）が App のトークンを取れないようにしている。
     environment: version-bump
     permissions:
       contents: read # checkout に必要
+      id-token: write # App のトークンを OIDC で取るのに必要
     outputs:
       pr: ${{ steps.bump.outputs.pr }}
     steps:
@@ -176,7 +178,6 @@ jobs:
         with:
           # App を作り直しても、ワークフローを変えずに差し替えられるよう variable で受ける（Client ID は秘密ではない）。
           client-id: ${{ vars.VERSION_BUMP_APP_CLIENT_ID }}
-          private-key: ${{ secrets.VERSION_BUMP_APP_PRIVATE_KEY }}
           permission-contents: write
           permission-pull-requests: write
 

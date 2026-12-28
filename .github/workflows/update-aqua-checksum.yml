@@ -5,11 +5,11 @@ name: update-aqua-checksum
 #
 # pull_request は使わない。その run の ref は refs/pull/N/merge で main ではないので、main 限定の
 # version-bump environment に入れない。入れるように緩めると、PR で書き換えた workflow の定義から
-# App の秘密鍵を抜ける。pull_request_target は定義も ref も既定ブランチ（main）になる。
+# App のトークンを取れる。pull_request_target は定義も ref も既定ブランチ（main）になる。
 on:
-  # head の aqua の設定を処理する generate は、secret も書き込み権限も持たない。鍵を持つ commit は
+  # head の aqua の設定を処理する generate は、secret も書き込み権限も持たない。App のトークンを取れる commit は
   # head のコードも設定も扱わず、generate が作った 2 つの JSON を検査してから API で積むだけにしている。
-  pull_request_target: # zizmor: ignore[dangerous-triggers] head を処理する job には鍵が無い（理由は直上）
+  pull_request_target: # zizmor: ignore[dangerous-triggers] head を処理する job は App のトークンを取れない（理由は直上）
     types: [opened, synchronize, reopened]
     branches: [main]
     paths:
@@ -27,7 +27,7 @@ concurrency:
 jobs:
   # aqua update-checksum は head の aqua.yaml が決める registry をもとに、cosign などの検証ツールを起動しうる。
   # aqua install --only-link も、head の設定が決める名前のリンクを PATH 上の aqua の bin に作る。
-  # 同じ runner の上では step の順は境界にならないので、鍵を持つ job とは runner を分ける。
+  # 同じ runner の上では step の順は境界にならないので、App のトークンを取れる job とは runner を分ける。
   generate:
     name: Generate aqua checksums
     if: ${{ github.event.pull_request.user.login == 'renovate[bot]' && github.event.pull_request.head.repo.full_name == github.repository }}
@@ -92,6 +92,7 @@ jobs:
     environment: version-bump
     permissions:
       contents: read # checkout に必要
+      id-token: write # App のトークンを OIDC で取るのに必要
     steps:
       # 変数が空だと create-github-app-token の失敗の理由が分かりにくいので、先に止める。
       - name: Check the App client ID
@@ -123,7 +124,6 @@ jobs:
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           client-id: ${{ vars.VERSION_BUMP_APP_CLIENT_ID }}
-          private-key: ${{ secrets.VERSION_BUMP_APP_PRIVATE_KEY }}
           permission-contents: write
 
       - name: Commit checksums if changed
