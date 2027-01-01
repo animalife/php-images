@@ -31,28 +31,28 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/zizmorcore/zizmor/v1.33.1/zizmor-aarch64-apple-darwin.tar.gz",
-      "checksum": "68516D45723AAC36E9C87C47D56E8418009FCB919C6CEB44514D85B9D0C1C011",
+      "id": "github_release/github.com/zizmorcore/zizmor/v1.34.0/zizmor-aarch64-apple-darwin.tar.gz",
+      "checksum": "11900D0D5422481B8991367E94AE4951F351060948E3BA8CD5D7436C6BC8AE0D",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/zizmorcore/zizmor/v1.33.1/zizmor-aarch64-unknown-linux-gnu.tar.gz",
-      "checksum": "AA487C792A7CBBE86E4F8DCCD3B66DE33B3B51813C090AAA0842D7EA08A3FC35",
+      "id": "github_release/github.com/zizmorcore/zizmor/v1.34.0/zizmor-aarch64-unknown-linux-gnu.tar.gz",
+      "checksum": "C150B694FAE62A0E7F543DFAC0DDB3D2662A2016D3948E5FB7C15AC28212F75F",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/zizmorcore/zizmor/v1.33.1/zizmor-x86_64-apple-darwin.tar.gz",
-      "checksum": "8B609D38243C6DD6DDD29BF93D02D886EB507383FE4735B1CDE73E66E4DE4F29",
+      "id": "github_release/github.com/zizmorcore/zizmor/v1.34.0/zizmor-x86_64-apple-darwin.tar.gz",
+      "checksum": "AC98B6446BC3BF7D47F977414FFB2F4A61F870BFCD6DC264A859F96B958923E0",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/zizmorcore/zizmor/v1.33.1/zizmor-x86_64-pc-windows-msvc.zip",
-      "checksum": "F02EBEEDF651DA468B4DE19D31F0609050AF74E11BE41DC46D82E355CF44F68B",
+      "id": "github_release/github.com/zizmorcore/zizmor/v1.34.0/zizmor-x86_64-pc-windows-msvc.zip",
+      "checksum": "C80588CB3A9E2BABD751F8EB0AF2952B1E678B663AD35B0E75A67042514B76BA",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/zizmorcore/zizmor/v1.33.1/zizmor-x86_64-unknown-linux-gnu.tar.gz",
-      "checksum": "3E6A301C7A820A2501915F5A9DE8C0486DA82BDEC7965F068477538A98743D43",
+      "id": "github_release/github.com/zizmorcore/zizmor/v1.34.0/zizmor-x86_64-unknown-linux-gnu.tar.gz",
+      "checksum": "00033F081CB32597A3B65C1EB127D463FA2EA3A568FF3F0C0A0B7EEB4C0FED50",
       "algorithm": "sha256"
     },
     {
